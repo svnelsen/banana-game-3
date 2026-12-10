@@ -1,0 +1,636 @@
+{
+    "schemaVersion":  1,
+    "project":  "Banana Game 3",
+    "entries":  [
+                    {
+                        "id":  "word-bee",
+                        "category":  "words",
+                        "text":  "bee",
+                        "path":  "audio/word-bee.mp3",
+                        "sha256":  "05DAFD9D7DBC4DDC6717BE0ACE66310080D6AC776A7B4595CAA7169A5C8C81A9",
+                        "durationSeconds":  1.02796,
+                        "approval":  "Пользователь подтвердил остальные записи 10.12.2026 после передачи нового оригинала для пяти слов Falling Words.",
+                        "reviewReminder":  false
+                    },
+                    {
+                        "id":  "word-see",
+                        "category":  "words",
+                        "text":  "see",
+                        "path":  "audio/word-see.mp3",
+                        "sha256":  "02AE5FE6A476DC68C4B9E521A31D95EE79801575CB576E7E75207333AB69C1E8",
+                        "durationSeconds":  1.872,
+                        "approval":  "Отдельная запись от пользователя, включена в Banana Game.",
+                        "reviewReminder":  true
+                    },
+                    {
+                        "id":  "word-tree",
+                        "category":  "words",
+                        "text":  "tree",
+                        "path":  "audio/word-tree.mp3",
+                        "sha256":  "553099C80CE1FB924B4CBE305675E86B8CD6895AC7E9DC974112C64E82A18A01",
+                        "durationSeconds":  0.912,
+                        "approval":  "Пользователь подтвердил все пять дублей Thomas после прослушивания 10.12.2026.",
+                        "reviewReminder":  false
+                    },
+                    {
+                        "id":  "word-green",
+                        "category":  "words",
+                        "text":  "green",
+                        "path":  "audio/word-green.mp3",
+                        "sha256":  "7051A735CD92EB2579BB29F75CA3C14BFD731EB635E92109A38E2A213D5AC0DA",
+                        "durationSeconds":  1.01937,
+                        "approval":  "Пользователь подтвердил остальные записи 10.12.2026 после передачи нового оригинала для пяти слов Falling Words.",
+                        "reviewReminder":  false
+                    },
+                    {
+                        "id":  "word-feet",
+                        "category":  "words",
+                        "text":  "feet",
+                        "path":  "audio/word-feet.mp3",
+                        "sha256":  "5CBA34519A3B90EEA4BAA5E7F1795C509B4910DA37F9B2B889DB590DA0EFFC95",
+                        "durationSeconds":  1.056,
+                        "approval":  "Пользователь подтвердил все пять дублей Thomas после прослушивания 10.12.2026.",
+                        "reviewReminder":  false
+                    },
+                    {
+                        "id":  "word-meet",
+                        "category":  "words",
+                        "text":  "meet",
+                        "path":  "audio/word-meet.mp3",
+                        "sha256":  "3215C688CE6F8CDE4FA4C892CB6C12973C760AEE46217668A73E5D631758D59A",
+                        "durationSeconds":  1.04821,
+                        "approval":  "Пользователь подтвердил остальные записи 10.12.2026 после передачи нового оригинала для пяти слов Falling Words.",
+                        "reviewReminder":  false
+                    },
+                    {
+                        "id":  "word-seed",
+                        "category":  "words",
+                        "text":  "seed",
+                        "path":  "audio/word-seed.mp3",
+                        "sha256":  "6B47FA03DE10CB17BF38C2ACAF8138597785F1FFB44591B86CD6780F5659CC42",
+                        "durationSeconds":  1.02654,
+                        "approval":  "Пользователь подтвердил остальные записи 10.12.2026 после передачи нового оригинала для пяти слов Falling Words.",
+                        "reviewReminder":  false
+                    },
+                    {
+                        "id":  "word-sheep",
+                        "category":  "words",
+                        "text":  "sheep",
+                        "path":  "audio/word-sheep.mp3",
+                        "sha256":  "D4CA5F4999AABF49720C1C2BE3645DB28ACAE3A47A6176AEA8DF3AEEA267621E",
+                        "durationSeconds":  1.03796,
+                        "approval":  "Пользователь подтвердил остальные записи 10.12.2026 после передачи нового оригинала для пяти слов Falling Words.",
+                        "reviewReminder":  false
+                    },
+                    {
+                        "id":  "word-sleep",
+                        "category":  "words",
+                        "text":  "sleep",
+                        "path":  "audio/word-sleep.mp3",
+                        "sha256":  "E6B7CC28D351CFE1425889505DAA2FA53C5BAB9642C694A4A3B5ED1D6FC77F7D",
+                        "durationSeconds":  1.12083,
+                        "approval":  "Пользователь подтвердил остальные записи 10.12.2026 после передачи нового оригинала для пяти слов Falling Words.",
+                        "reviewReminder":  false
+                    },
+                    {
+                        "id":  "word-deep",
+                        "category":  "words",
+                        "text":  "deep",
+                        "path":  "audio/word-deep.mp3",
+                        "sha256":  "AD14EE84C2EDA424E4E34E968571CF837D05887699BF1B6E60FF598EDBB04825",
+                        "durationSeconds":  0.94492,
+                        "approval":  "Пользователь подтвердил остальные записи 10.12.2026 после передачи нового оригинала для пяти слов Falling Words.",
+                        "reviewReminder":  false
+                    },
+                    {
+                        "id":  "word-keep",
+                        "category":  "words",
+                        "text":  "keep",
+                        "path":  "audio/word-keep.mp3",
+                        "sha256":  "83F09A2EF0A3C4FCDA5A22B5AE85434F68339719E0BFF61EF1ABA22E672E975C",
+                        "durationSeconds":  0.97333,
+                        "approval":  "Пользователь подтвердил остальные записи 10.12.2026 после передачи нового оригинала для пяти слов Falling Words.",
+                        "reviewReminder":  false
+                    },
+                    {
+                        "id":  "word-feel",
+                        "category":  "words",
+                        "text":  "feel",
+                        "path":  "audio/word-feel.mp3",
+                        "sha256":  "DD4288D0E26D5EFC56EC3435A63AD7F9DEAFD144B8DF30C581AD1F38051B3AE9",
+                        "durationSeconds":  0.99833,
+                        "approval":  "Пользователь подтвердил остальные записи 10.12.2026 после передачи нового оригинала для пяти слов Falling Words.",
+                        "reviewReminder":  false
+                    },
+                    {
+                        "id":  "word-need",
+                        "category":  "words",
+                        "text":  "need",
+                        "path":  "audio/word-need.mp3",
+                        "sha256":  "DCA67E755703C1875CF26BEAD0B5C5E0DDC594BD8C1D8DD2A82CF8418A3014A2",
+                        "durationSeconds":  1.02554,
+                        "approval":  "Пользователь подтвердил остальные записи 10.12.2026 после передачи нового оригинала для пяти слов Falling Words.",
+                        "reviewReminder":  false
+                    },
+                    {
+                        "id":  "word-week",
+                        "category":  "words",
+                        "text":  "week",
+                        "path":  "audio/word-week.mp3",
+                        "sha256":  "CA547C07C88B01B6591EE4E54227654F398F6455DFD8812D7C306B262C91D37B",
+                        "durationSeconds":  0.98154,
+                        "approval":  "Пользователь подтвердил остальные записи 10.12.2026 после передачи нового оригинала для пяти слов Falling Words.",
+                        "reviewReminder":  false
+                    },
+                    {
+                        "id":  "word-pea",
+                        "category":  "words",
+                        "text":  "pea",
+                        "path":  "audio/word-pea.mp3",
+                        "sha256":  "542EEEF7C4742EF1C2C6EF3773EB103B9CA05B18BC9CFB9EB1632A4B0A8282B1",
+                        "durationSeconds":  0.92904,
+                        "approval":  "Пользователь подтвердил остальные записи 10.12.2026 после передачи нового оригинала для пяти слов Falling Words.",
+                        "reviewReminder":  false
+                    },
+                    {
+                        "id":  "word-sea",
+                        "category":  "words",
+                        "text":  "sea",
+                        "path":  "audio/word-sea.mp3",
+                        "sha256":  "102FE59BE4E297A53DC0E99E0AED768DC9B8F14CAA4561159B7AF773DD6B7667",
+                        "durationSeconds":  1.02108,
+                        "approval":  "Пользователь подтвердил остальные записи 10.12.2026 после передачи нового оригинала для пяти слов Falling Words.",
+                        "reviewReminder":  false
+                    },
+                    {
+                        "id":  "word-tea",
+                        "category":  "words",
+                        "text":  "tea",
+                        "path":  "audio/word-tea.mp3",
+                        "sha256":  "04DE902A3EAB48C697FAE5CC66866A9D6252A4F9AAF83AA80E5C74F1E9F8700B",
+                        "durationSeconds":  0.744,
+                        "approval":  "Пользователь подтвердил все пять дублей Thomas после прослушивания 10.12.2026.",
+                        "reviewReminder":  false
+                    },
+                    {
+                        "id":  "word-leaf",
+                        "category":  "words",
+                        "text":  "leaf",
+                        "path":  "audio/word-leaf.mp3",
+                        "sha256":  "1CA7A862F62D6C0B410F9E942F4680B52DE92562491E765D0F90DF34A298B5A4",
+                        "durationSeconds":  1.056,
+                        "approval":  "Пользователь подтвердил все пять дублей Thomas после прослушивания 10.12.2026.",
+                        "reviewReminder":  false
+                    },
+                    {
+                        "id":  "word-meat",
+                        "category":  "words",
+                        "text":  "meat",
+                        "path":  "audio/word-meat.mp3",
+                        "sha256":  "BDD42ADDBEF804D7E4184B812BF2F000CB09D34AFD18289CE38A31C271265401",
+                        "durationSeconds":  1.04821,
+                        "approval":  "Пользователь подтвердил остальные записи 10.12.2026 после передачи нового оригинала для пяти слов Falling Words.",
+                        "reviewReminder":  false
+                    },
+                    {
+                        "id":  "word-heat",
+                        "category":  "words",
+                        "text":  "heat",
+                        "path":  "audio/word-heat.mp3",
+                        "sha256":  "1FE730CD050C39C5B8731DA0C2DC71854EB7A24830633A457E81A390B44DE294",
+                        "durationSeconds":  0.89467,
+                        "approval":  "Пользователь подтвердил остальные записи 10.12.2026 после передачи нового оригинала для пяти слов Falling Words.",
+                        "reviewReminder":  false
+                    },
+                    {
+                        "id":  "word-read",
+                        "category":  "words",
+                        "text":  "read",
+                        "path":  "audio/word-read.mp3",
+                        "sha256":  "EA6F0356E5AA6BC3FD70E409847A9331DFBA5B1074A8F0063ED8A2D351C8F29E",
+                        "durationSeconds":  1.05563,
+                        "approval":  "Пользователь подтвердил остальные записи 10.12.2026 после передачи нового оригинала для пяти слов Falling Words.",
+                        "reviewReminder":  false
+                    },
+                    {
+                        "id":  "word-beak",
+                        "category":  "words",
+                        "text":  "beak",
+                        "path":  "audio/word-beak.mp3",
+                        "sha256":  "0600E79CB2202CD2F6BE4C8D5360C0AC2C171101A930B542FF64E7A9D14D0418",
+                        "durationSeconds":  0.8845,
+                        "approval":  "Пользователь подтвердил остальные записи 10.12.2026 после передачи нового оригинала для пяти слов Falling Words.",
+                        "reviewReminder":  false
+                    },
+                    {
+                        "id":  "word-beach",
+                        "category":  "words",
+                        "text":  "beach",
+                        "path":  "audio/word-beach.mp3",
+                        "sha256":  "7DD205389E84A39F1A34F0F8065B46E939DCFC67F9CDF50503644D3FDFC658AA",
+                        "durationSeconds":  1.008,
+                        "approval":  "Пользователь подтвердил все пять дублей Thomas после прослушивания 10.12.2026.",
+                        "reviewReminder":  false
+                    },
+                    {
+                        "id":  "word-peach",
+                        "category":  "words",
+                        "text":  "peach",
+                        "path":  "audio/word-peach.mp3",
+                        "sha256":  "4D5443E10959E18FE0500C781BA4F34E068F71FEFBFAEA18B41EB1544822582E",
+                        "durationSeconds":  0.99004,
+                        "approval":  "Пользователь подтвердил остальные записи 10.12.2026 после передачи нового оригинала для пяти слов Falling Words.",
+                        "reviewReminder":  false
+                    },
+                    {
+                        "id":  "word-cream",
+                        "category":  "words",
+                        "text":  "cream",
+                        "path":  "audio/word-cream.mp3",
+                        "sha256":  "EFFFB9EA004AE393E45B4AF4B3B4DD565AEF5CB9AB78F0982354C597030D80B9",
+                        "durationSeconds":  1.02104,
+                        "approval":  "Пользователь подтвердил остальные записи 10.12.2026 после передачи нового оригинала для пяти слов Falling Words.",
+                        "reviewReminder":  false
+                    },
+                    {
+                        "id":  "word-dream",
+                        "category":  "words",
+                        "text":  "dream",
+                        "path":  "audio/word-dream.mp3",
+                        "sha256":  "2EF3F9222A473E6CB7641E19CE3D646C183FEF52F7D1AD1E6E2532310BD2F859",
+                        "durationSeconds":  1.05471,
+                        "approval":  "Пользователь подтвердил остальные записи 10.12.2026 после передачи нового оригинала для пяти слов Falling Words.",
+                        "reviewReminder":  false
+                    },
+                    {
+                        "id":  "word-team",
+                        "category":  "words",
+                        "text":  "team",
+                        "path":  "audio/word-team.mp3",
+                        "sha256":  "548BC565F3FCC28F8738C9D7030AFC2A54CC7FE6B2CFDEBDDD4F2F70B9D193B6",
+                        "durationSeconds":  0.97571,
+                        "approval":  "Пользователь подтвердил остальные записи 10.12.2026 после передачи нового оригинала для пяти слов Falling Words.",
+                        "reviewReminder":  false
+                    },
+                    {
+                        "id":  "word-clean",
+                        "category":  "words",
+                        "text":  "clean",
+                        "path":  "audio/word-clean.mp3",
+                        "sha256":  "5F0CD52E55EE10B75E22B23304C0835FAA129B9DC5DA9D4B790B9F8CCA5E08A6",
+                        "durationSeconds":  1.01104,
+                        "approval":  "Пользователь подтвердил остальные записи 10.12.2026 после передачи нового оригинала для пяти слов Falling Words.",
+                        "reviewReminder":  false
+                    },
+                    {
+                        "id":  "word-eat",
+                        "category":  "words",
+                        "text":  "eat",
+                        "path":  "audio/word-eat.mp3",
+                        "sha256":  "B0C0E327D8322AF70CD63BC473F283A311EC8FF365E255AC0D4DA19B377B3657",
+                        "durationSeconds":  0.98362,
+                        "approval":  "Пользователь подтвердил остальные записи 10.12.2026 после передачи нового оригинала для пяти слов Falling Words.",
+                        "reviewReminder":  false
+                    },
+                    {
+                        "id":  "word-moon",
+                        "category":  "words",
+                        "text":  "moon",
+                        "path":  "audio/word-moon.mp3",
+                        "sha256":  "893FE961B2FE101E8575EE56465ED733C37DA35554F4ECCA8FA3678599A986F5",
+                        "durationSeconds":  0.705,
+                        "approval":  "Утверждено в Banana Game 2.",
+                        "reviewReminder":  true
+                    },
+                    {
+                        "id":  "word-book",
+                        "category":  "words",
+                        "text":  "book",
+                        "path":  "audio/word-book.mp3",
+                        "sha256":  "DD3C7B630EC9D768E12C8A5AD856D86518A50F069DF9C066EA1C789310F23F21",
+                        "durationSeconds":  0.925,
+                        "approval":  "Утверждённая версия общего реестра и действующего Banana Game 2. SHA-256 совпадает.",
+                        "reviewReminder":  true
+                    },
+                    {
+                        "id":  "word-cube",
+                        "category":  "words",
+                        "text":  "cube",
+                        "path":  "audio/word-cube.mp3",
+                        "sha256":  "300855BD7B9E7D96D68DCE69BEB2FF194113F1D4C5BFB1D9ACDD1FC94ECE9D63",
+                        "durationSeconds":  0.465,
+                        "approval":  "Утверждено в Banana Game 2.",
+                        "reviewReminder":  true
+                    },
+                    {
+                        "id":  "word-hope",
+                        "category":  "words",
+                        "text":  "hope",
+                        "path":  "audio/word-hope.mp3",
+                        "sha256":  "8772727744C3E83CC8D1F0FDF0E44907A7DA02F2DDBA3359B5A22F783CBB276E",
+                        "durationSeconds":  1.015,
+                        "approval":  "Утверждено в Banana Game 2.",
+                        "reviewReminder":  true
+                    },
+                    {
+                        "id":  "word-cook",
+                        "category":  "words",
+                        "text":  "cook",
+                        "path":  "audio/word-cook.mp3",
+                        "sha256":  "6990C36AC99BF4BFCFE6A9F5F185D1EF2C791BF63094D1BDC09CF4527C6BDAFC",
+                        "durationSeconds":  0.72,
+                        "approval":  "Утверждённая версия общего реестра и действующего Banana Game 2. SHA-256 совпадает.",
+                        "reviewReminder":  true
+                    },
+                    {
+                        "id":  "word-i",
+                        "category":  "words",
+                        "text":  "I",
+                        "path":  "audio/word-i.mp3",
+                        "sha256":  "FB6CA0D3EC1B7A59EE3E1A08B6D3AC30CBCF64E864D4DA2567B35122FB89FCA1",
+                        "durationSeconds":  0.286,
+                        "approval":  "Утверждено в Banana Game 2.",
+                        "reviewReminder":  true
+                    },
+                    {
+                        "id":  "word-can",
+                        "category":  "words",
+                        "text":  "can",
+                        "path":  "audio/word-can.mp3",
+                        "sha256":  "B9A34AEB21CBB329199C1C4DC0B9BA673FD50576ABDB07FF574C09D188BE1FA5",
+                        "durationSeconds":  0.748,
+                        "approval":  "Утверждено в Banana Game 2.",
+                        "reviewReminder":  false
+                    },
+                    {
+                        "id":  "word-a",
+                        "category":  "words",
+                        "text":  "a",
+                        "path":  "audio/word-a.mp3",
+                        "sha256":  "0561FE3419CC909CC41B0A6D8161547DAA7895F1327DEBC92704EBC7C77C666C",
+                        "durationSeconds":  0.333,
+                        "approval":  "Утверждено в Banana Game 2.",
+                        "reviewReminder":  false
+                    },
+                    {
+                        "id":  "word-the",
+                        "category":  "words",
+                        "text":  "the",
+                        "path":  "audio/word-the.mp3",
+                        "sha256":  "48B2F13DBDB8837AADBAB43F8B96DC080D3439FDB12AD1C2D36D03CFFA927FD0",
+                        "durationSeconds":  0.4,
+                        "approval":  "Утверждено в Banana Game 2.",
+                        "reviewReminder":  false
+                    },
+                    {
+                        "id":  "word-he",
+                        "category":  "words",
+                        "text":  "he",
+                        "path":  "audio/word-he.mp3",
+                        "sha256":  "C7269D2261A30629E8B2EE375C4748C0B212D48AE7912E82DA157620864928CD",
+                        "durationSeconds":  0.344,
+                        "approval":  "Утверждено в Banana Game 2.",
+                        "reviewReminder":  true
+                    },
+                    {
+                        "id":  "word-big",
+                        "category":  "words",
+                        "text":  "big",
+                        "path":  "audio/word-big.mp3",
+                        "sha256":  "DE241DD41F4DB1734B741389AF8065D864D6BBEBF17096AA0B3BC459B99A31F9",
+                        "durationSeconds":  0.629,
+                        "approval":  "Утверждено в Banana Game 2.",
+                        "reviewReminder":  true
+                    },
+                    {
+                        "id":  "word-frog",
+                        "category":  "words",
+                        "text":  "frog",
+                        "path":  "audio/word-frog.mp3",
+                        "sha256":  "CD16AB26A5B0C8D42D992B5425E153EAAD43A5764DF31A5EBE5E9406293B33E0",
+                        "durationSeconds":  0.88654,
+                        "approval":  "Пользователь утвердил пакет из 24 записей (Recorded Reading/approval.json).",
+                        "reviewReminder":  true
+                    },
+                    {
+                        "id":  "sentence-01",
+                        "category":  "sentences",
+                        "text":  "I can see a green tree.",
+                        "path":  "audio/sentence-01.mp3",
+                        "sha256":  "9C156EB2A06325982098A54E271956910C59C01DB05B6D9E36F49B795D8B1497",
+                        "durationSeconds":  2.15375,
+                        "approval":  "Пользователь подтвердил остальные записи 10.12.2026 после передачи нового оригинала для пяти слов Falling Words.",
+                        "reviewReminder":  false
+                    },
+                    {
+                        "id":  "sentence-02",
+                        "category":  "sentences",
+                        "text":  "The sheep can sleep.",
+                        "path":  "audio/sentence-02.mp3",
+                        "sha256":  "2A0AF2DCABB466DCC23E8AE66921F731C139FE134D7749DFBDADD601F8743545",
+                        "durationSeconds":  1.81767,
+                        "approval":  "Пользователь подтвердил остальные записи 10.12.2026 после передачи нового оригинала для пяти слов Falling Words.",
+                        "reviewReminder":  false
+                    },
+                    {
+                        "id":  "sentence-03",
+                        "category":  "sentences",
+                        "text":  "He can eat meat.",
+                        "path":  "audio/sentence-03.mp3",
+                        "sha256":  "63971A5E0102C6E0F62263F1D925C6C4D36830BEA25BE8BAAFEFE66FF3F941C9",
+                        "durationSeconds":  1.63396,
+                        "approval":  "Пользователь подтвердил остальные записи 10.12.2026 после передачи нового оригинала для пяти слов Falling Words.",
+                        "reviewReminder":  false
+                    },
+                    {
+                        "id":  "sentence-04",
+                        "category":  "sentences",
+                        "text":  "I can see a big green frog.",
+                        "path":  "audio/sentence-04.mp3",
+                        "sha256":  "141FD2E85573A80AF090F16F8939ADBBFA1EE29D9ACD7C9E4204FB7008C16EE2",
+                        "durationSeconds":  2.51613,
+                        "approval":  "Пользователь подтвердил остальные записи 10.12.2026 после передачи нового оригинала для пяти слов Falling Words.",
+                        "reviewReminder":  false
+                    },
+                    {
+                        "id":  "phoneme-i-long",
+                        "category":  "phonemes",
+                        "text":  "/iː/",
+                        "path":  "audio/phoneme-i-long.mp3",
+                        "sha256":  "7659B07C60ECB3B029DB66DC09B50559F70DA7ECC2304E39DB393E34DAD16DEF",
+                        "durationSeconds":  0.67302,
+                        "approval":  "Принято по итогам ручного прослушивания Banana Game, источник OPEN GAME.",
+                        "reviewReminder":  true
+                    },
+                    {
+                        "id":  "phoneme-b",
+                        "category":  "phonemes",
+                        "text":  "/b/",
+                        "path":  "audio/phoneme-b.mp3",
+                        "sha256":  "4B0199EA40C1B2C9D8E4279C010B37BE1BCE2E3CCA4F931B881C5B5F64C38B6A",
+                        "durationSeconds":  0.30397,
+                        "approval":  "Утверждено в Banana Game 2.",
+                        "reviewReminder":  false
+                    },
+                    {
+                        "id":  "phoneme-p",
+                        "category":  "phonemes",
+                        "text":  "/p/",
+                        "path":  "audio/phoneme-p.mp3",
+                        "sha256":  "81BE136E73C52E73F9AB5486020731018D5FEC1045A163D8F7F5DDF63E4A14A7",
+                        "durationSeconds":  0.26499,
+                        "approval":  "Утверждено в Banana Game 2.",
+                        "reviewReminder":  false
+                    },
+                    {
+                        "id":  "phoneme-sh",
+                        "category":  "phonemes",
+                        "text":  "/ʃ/",
+                        "path":  "audio/phoneme-sh.mp3",
+                        "sha256":  "33507BAB82A391BBF7D5E4805ECA4A7C1400841C8AEFD35B16AA06459762D4BF",
+                        "durationSeconds":  0.95,
+                        "approval":  "Утверждено в Banana Game 2.",
+                        "reviewReminder":  false
+                    },
+                    {
+                        "id":  "phoneme-k",
+                        "category":  "phonemes",
+                        "text":  "/k/",
+                        "path":  "audio/phoneme-k.mp3",
+                        "sha256":  "30A553BB8A470764505DA53A604EBC32331FFA1408715FE4213C63ECAB383EF1",
+                        "durationSeconds":  0.21497,
+                        "approval":  "Утверждено в Banana Game 2.",
+                        "reviewReminder":  true
+                    },
+                    {
+                        "id":  "reaction-yes",
+                        "category":  "phrases",
+                        "text":  "YES",
+                        "path":  "audio/reaction-yes.mp3",
+                        "sha256":  "2F53A33B55423E84C1DCFA3B843CFF6D66DAD87638E785C048BAC57CF2F6F77B",
+                        "durationSeconds":  0.953,
+                        "approval":  "approved",
+                        "reviewReminder":  false
+                    },
+                    {
+                        "id":  "reaction-no",
+                        "category":  "phrases",
+                        "text":  "NO",
+                        "path":  "audio/reaction-no.mp3",
+                        "sha256":  "2B6AF6EEE86AD1A5DE17DD4AC31DFE3DAA55F556A4E10FA5BA1D2415160E42C2",
+                        "durationSeconds":  0.767,
+                        "approval":  "approved",
+                        "reviewReminder":  false
+                    },
+                    {
+                        "id":  "reaction-wow",
+                        "category":  "phrases",
+                        "text":  "WOW",
+                        "path":  "audio/reaction-wow.mp3",
+                        "sha256":  "B0FF7FA7F06BDE87CF26CFA75F6B506204FB186D5ABC032FA852FB16ED7664B0",
+                        "durationSeconds":  0.723,
+                        "approval":  "approved",
+                        "reviewReminder":  false
+                    },
+                    {
+                        "id":  "reaction-fantastic-take-1",
+                        "category":  "phrases",
+                        "text":  "Fantastic (дубль 1)",
+                        "path":  "audio/reaction-fantastic-take-1.mp3",
+                        "sha256":  "6AEEEF3BC502E0637A14F7482D3BAE4FCC8C33F717B0074A69AA51837DEB1C5A",
+                        "durationSeconds":  1.087,
+                        "approval":  "approved",
+                        "reviewReminder":  false
+                    },
+                    {
+                        "id":  "reaction-fantastic-take-2",
+                        "category":  "phrases",
+                        "text":  "Fantastic (дубль 2)",
+                        "path":  "audio/reaction-fantastic-take-2.mp3",
+                        "sha256":  "D0D1F81D53177D38D7D18A5B3F50A401B34E5586EA91F8B48559B2CCD6D1E156",
+                        "durationSeconds":  1.12996,
+                        "approval":  "approved",
+                        "reviewReminder":  false
+                    },
+                    {
+                        "id":  "reaction-well-done",
+                        "category":  "phrases",
+                        "text":  "Well done",
+                        "path":  "audio/reaction-well-done.mp3",
+                        "sha256":  "1C6F3B038B823CF96E49AE7DF4F414A55B83E3814C926C753F29CC9CCDF36DDE",
+                        "durationSeconds":  0.917,
+                        "approval":  "approved",
+                        "reviewReminder":  false
+                    },
+                    {
+                        "id":  "reaction-effectWin",
+                        "category":  "phrases",
+                        "text":  "Награда",
+                        "path":  "audio/reaction-effectWin.mp3",
+                        "sha256":  "428097A1BBD03D45ED00BD34B162947EAA827FF2C455631F74F87FA3475593B9",
+                        "durationSeconds":  0.59,
+                        "approval":  "approved",
+                        "reviewReminder":  false
+                    },
+                    {
+                        "id":  "reaction-effect-ping",
+                        "category":  "phrases",
+                        "text":  "Короткий сигнал",
+                        "path":  "audio/reaction-effect-ping.mp3",
+                        "sha256":  "A639AF0CD0673EA72AFFB4F19E3F2A87ECB6164BF1785C8BF4011560EC46D4C5",
+                        "durationSeconds":  0.18,
+                        "approval":  "approved",
+                        "reviewReminder":  false
+                    },
+                    {
+                        "id":  "reaction-effect-swoosh",
+                        "category":  "phrases",
+                        "text":  "Появление карточки",
+                        "path":  "audio/reaction-effect-swoosh.mp3",
+                        "sha256":  "5EFEF1801E72A3D5314C6845A7CED0160F4F1A2E19539795D4DF847809BCE313",
+                        "durationSeconds":  0.23,
+                        "approval":  "approved",
+                        "reviewReminder":  false
+                    },
+                    {
+                        "id":  "reaction-effect-pop",
+                        "category":  "phrases",
+                        "text":  "Исчезновение карточки и приземление макаки",
+                        "path":  "audio/reaction-effect-pop.mp3",
+                        "sha256":  "CBDDA7C0D74DB2F552679A23A7E8F12C18AA6210DA4B9DC16DEC50517BAF3302",
+                        "durationSeconds":  0.14,
+                        "approval":  "approved",
+                        "reviewReminder":  false
+                    },
+                    {
+                        "id":  "reaction-effect-climb-jump",
+                        "category":  "phrases",
+                        "text":  "Прыжок макаки, в том числе при комбо",
+                        "path":  "audio/reaction-effect-climb-jump.wav",
+                        "sha256":  "30344D2B70A842CDF3A38DB9817684CC2725A177CBD1D9E7094C51F4E333D34F",
+                        "durationSeconds":  0.19991,
+                        "approval":  "inherited from released Banana Game",
+                        "reviewReminder":  false
+                    },
+                    {
+                        "id":  "reaction-effect-climb-slide",
+                        "category":  "phrases",
+                        "text":  "Скольжение макаки",
+                        "path":  "audio/reaction-effect-climb-slide.wav",
+                        "sha256":  "00CCC60DC1E5396CB4502E03F32FA9F5FE6A91E697AFFDC39C0B1A082E783891",
+                        "durationSeconds":  0.19991,
+                        "approval":  "inherited from released Banana Game",
+                        "reviewReminder":  false
+                    },
+                    {
+                        "id":  "reaction-effect-climb-summit",
+                        "category":  "phrases",
+                        "text":  "Макака на вершине",
+                        "path":  "audio/reaction-effect-climb-summit.wav",
+                        "sha256":  "0CC5EA13F94A8DBB8F9F19A14DAEE2C1F36BA9901FC43CA2A13B01AA7C8BFEB7",
+                        "durationSeconds":  0.29986,
+                        "approval":  "inherited from released Banana Game",
+                        "reviewReminder":  false
+                    }
+                ]
+}

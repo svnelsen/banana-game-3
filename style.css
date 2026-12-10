@@ -1,0 +1,229 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;font-family:"Trebuchet MS",system-ui,sans-serif;background:#101624;color:#f8f6ec}
+body{margin:0}
+main{width:min(100% - 24px,1100px);margin:auto;padding:30px 0 70px}
+h1,h2,p{margin:0} h1{font-size:clamp(1.7rem,4vw,2.7rem);letter-spacing:-.04em}
+h2{font-size:1.55rem}
+header>p{margin-top:8px;color:#b9c3d6}
+nav,.controls{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+a,button{font:inherit}
+nav a,.controls button{padding:10px 14px;min-height:44px;background:#243047;color:#f8f6ec;border:1px solid #495875;border-radius:12px;font-weight:700;text-decoration:none;cursor:pointer}
+.controls button[aria-pressed=true]{background:#fbe09a;color:#20202a;border-color:#fbe09a}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+section{margin-top:34px}
+.frame{margin:0 auto;width:100%;container-type:inline-size}
+.phone .frame{max-width:390px}
+.scene{--ink:#ffeec5;overflow:hidden;border-radius:24px;border:2px solid #3c6767;box-shadow:0 12px 30px #0005;color:var(--ink);background:#102f35;isolation:isolate}
+.hud{display:flex;justify-content:space-between;align-items:center;gap:7px;min-height:52px;padding:8px clamp(10px,2.4cqw,26px);background:#102a31;border-bottom:1px solid #ffffff24;font-weight:800}
+.hud b{font-size:clamp(1.05rem,3.8cqw,1.7rem)}
+.progress{white-space:nowrap;color:#ffe08c;font-variant-numeric:tabular-nums}
+.hint{padding:9px 10px;text-align:center;background:#17424a;font-size:clamp(.88rem,3cqw,1rem);min-height:40px}
+@font-face{font-family:Factory Fredoka;src:url("assets/Fredoka.ttf") format("truetype");font-weight:300 700;font-display:swap}
+#falling .scene{color:#2e214c;background:#fff2d6;border:3px solid #fff3d3;box-shadow:0 10px 0 #42356e,0 16px 38px #09142790}
+#falling .hud{background:linear-gradient(#fff9e6,#ffebbc);border-bottom:1px solid #ebc476}
+#falling .hud b{font-size:clamp(1rem,3.8cqw,1.58rem)}
+#falling .progress{display:flex;align-items:center;gap:.45em;color:#352351;background:#fffdf6;padding:.26em .68em;border-radius:20px;box-shadow:0 2px #e5bf74}
+#falling .progress::before{content:"✦";color:#925206}
+#falling .hint{color:#302553;background:#f3ecff}
+.arena{position:relative;height:clamp(335px,calc(100svh - 348px),510px);isolation:isolate;overflow:hidden;background:linear-gradient(#83dafa,#c3effc 66%,#fdf1af)}
+.factory-art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.factory-art .cloud-bank{animation:drift 9s ease-in-out infinite alternate}
+@keyframes drift{to{translate:13px -4px}}
+.word{position:absolute;left:var(--x);top:var(--y);display:grid;place-items:center;min-width:4.7ch;padding:.18em .43em .24em;line-height:1.04;font:700 clamp(25px,5.1cqw,47px)/1.04 "Factory Fredoka","Arial Rounded MT Bold",system-ui,sans-serif;letter-spacing:.014em;color:#302041;background:linear-gradient(145deg,#fff8 0%,transparent 42%),linear-gradient(var(--face),var(--base));border:2px solid #ffffffce;border-radius:.47em;box-shadow:0 .13em var(--edge),0 .25em .30em #382a7a5e,inset 0 .11em #fff7;transform:translate(-50%,-50%) rotate(var(--angle));z-index:2;animation:word-sway 3s ease-in-out infinite alternate}
+.word::after{content:"";position:absolute;top:3px;left:11%;width:35%;height:6%;border-radius:100%;background:#fff8;pointer-events:none}
+.word[data-slot="one"]{--x:23%;--y:27%;--angle:-4deg;animation-delay:-.8s}
+.word[data-slot="two"]{--x:50%;--y:45%;--angle:1deg;animation-delay:-1.4s}
+.word[data-slot="three"]{--x:77%;--y:25%;--angle:5deg;animation-delay:-2.1s}
+.word[data-color="0"]{--face:#ffc0b7;--base:#ff8f85;--edge:#bf5059}
+.word[data-color="1"]{--face:#fff8b4;--base:#ffd956;--edge:#b76f1d}
+.word[data-color="2"]{--face:#cbf5ff;--base:#77d6ff;--edge:#3186c2}
+.word[data-color="3"]{--face:#f5dcff;--base:#d5a5ff;--edge:#8e58bc}
+.word[data-color="4"]{--face:#d5ffe9;--base:#8debc4;--edge:#419b7c}
+.word[data-color="5"]{--face:#ffe4c9;--base:#ffb574;--edge:#c46d43}
+@keyframes word-sway{to{rotate:3deg}}
+.word.selected{outline:3px solid #fff;outline-offset:4px;transform:translate(-50%,-50%) scale(1.09);z-index:3;animation:none}
+.pipe{position:absolute;bottom:6%;width:26%;height:25%;display:grid;place-items:end center;padding-bottom:5px;border-radius:25% 25% 27% 27%;background:linear-gradient(100deg,var(--dark),var(--main) 26%,var(--light) 44%,var(--main) 65%,var(--dark));box-shadow:0 7px var(--dark),0 12px 0 #885bc54c,0 17px 18px #3e358742;z-index:1;transform-origin:50% 100%}
+.pipe::before{content:"";position:absolute;z-index:2;inset:-14% -6% auto;height:49%;border-radius:50%;background:radial-gradient(ellipse at 50% 42%,var(--hole) 0 42%,var(--dark) 46%,var(--main) 53%,var(--light) 68%,var(--main) 78%);box-shadow:0 5px 0 var(--dark),inset 0 4px 0 #fff6,inset 0 -7px #32156123}
+.pipe::after{content:"";position:absolute;inset:auto 10% 12%;height:7%;background:#fffa;border-radius:50%;opacity:.25}
+.pipe .label{isolation:isolate;position:relative;z-index:3;min-width:65%;margin-bottom:4%;padding:0 .16em .08em;text-align:center;border-radius:.33em;color:var(--letter);background:#fff8d9;border:2px solid #fffdf5;box-shadow:0 4px 0 var(--dark),inset 0 2px #fff;font:700 clamp(39px,6.6cqw,66px)/1 "Factory Fredoka","Arial Rounded MT Bold",system-ui,sans-serif}
+.pipe.ee{left:12%;--dark:#6739ac;--main:#9a55f1;--light:#daa0ff;--hole:#422673;--letter:#4c2678}
+.pipe.ea{right:12%;--dark:#187d89;--main:#24c2bc;--light:#9cfae5;--hole:#124e73;--letter:#17475a}
+@keyframes pipe-idle{from{transform:rotate(-.9deg)}to{transform:rotate(.9deg)}}
+.arena:not(.demo-active) .pipe{animation:pipe-idle 2.8s ease-in-out infinite alternate}
+.arena:not(.demo-active) .ea{animation-delay:-1.4s}
+.arena.demo-active .word{animation-play-state:paused}
+#falling .badge{top:12%;font:700 clamp(30px,7cqw,66px)/1 "Factory Fredoka",system-ui,sans-serif;color:#54298b;background:#fff0a8;border:3px solid #fff;border-radius:.35em;padding:.08em .35em .16em;text-shadow:none;box-shadow:0 5px #b17ad7}
+#falling .badge.negative{color:#731e4d;background:#ffd2df;box-shadow:0 5px #d779a1}
+#falling .spark{color:#fff085;text-shadow:0 2px #b4712b,0 0 7px #fff}
+@media (prefers-reduced-motion:reduce){.factory-art .cloud-bank,.arena .word,.arena:not(.demo-active) .pipe{animation:none}}
+.badge{position:absolute;z-index:5;left:50%;top:8%;translate:-50% -50%;font-weight:1000;font-size:clamp(24px,6cqw,56px);color:#fff3bd;text-shadow:0 3px #613a39,0 6px 12px #251d35;pointer-events:none;white-space:nowrap}
+.spark{position:absolute;z-index:4;color:#fff3a4;font-weight:900;pointer-events:none;text-shadow:0 0 9px #ffef85}
+#falling .catch-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#falling .catch-controls select{min-height:44px;padding:4px 10px;background:#243047;color:#fff;border:1px solid #495875;border-radius:12px;font:inherit}
+#falling .stream{position:absolute;inset:0 0 29%;overflow:hidden;z-index:2;pointer-events:none}
+#falling .stream::after{content:"";position:absolute;inset:auto 0 0;height:2px;background:#e8fff4a8}
+#falling .stream .word{pointer-events:auto;cursor:pointer}
+#falling .stream .word:disabled{opacity:1;cursor:default}
+#falling .pipe{border:0;cursor:pointer}
+#falling .pipe:disabled{opacity:1;cursor:default}
+#falling .pipe:focus-visible{outline:4px solid #402279}
+#falling .stream.active .word{left:var(--lane);top:var(--fall-y);max-width:29%;font-size:clamp(22px,4.7cqw,42px);animation:none}
+#falling .stream.active .word.selected{z-index:3}
+#falling .flight{pointer-events:none;animation:none;z-index:6}
+#falling .badge,.memory .badge{color:#14563c;background:#d9ffab;box-shadow:0 5px #55a574;border:3px solid #fff}
+#falling .badge.negative,.memory .badge.negative{color:#801938;background:#ffd3d7;box-shadow:0 5px #d77991}
+#falling .badge{top:7%;font-size:clamp(21px,5cqw,51px)}
+#falling .hint{display:block}
+.memory{--ink:#302553;background:#fff2d6;border:3px solid #fff3d3;box-shadow:0 10px 0 #42356e,0 16px 38px #09142790}
+.memory .hud{background:linear-gradient(#fff9e6,#ffebbc);border-bottom:1px solid #ebc476}
+.memory .hint{color:#302553;background:#f3ecff}
+.memory .progress{color:#352351;background:#fffdf6;padding:.26em .68em;border-radius:20px;box-shadow:0 2px #e5bf74}
+.memory .progress::before{content:"✦";color:#925206;margin-right:.45em}
+.table{position:relative;padding:clamp(34px,4.5cqw,47px) 7% 25px;background:#a5e5fb;min-height:320px;isolation:isolate;overflow:hidden}
+.meadow{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.meadow .clouds{animation:drift 10s ease-in-out infinite alternate}
+.meadow .plants{transform-origin:20% 95%;animation:meadow-sway 3s ease-in-out infinite alternate}
+.meadow .butterfly{animation:butterfly 9s ease-in-out infinite;transform-origin:center}
+@keyframes meadow-sway{to{rotate:1.6deg}}
+@keyframes butterfly{0%,100%{opacity:0;translate:-14px 12px}25%,63%{opacity:1}72%{opacity:0;translate:38px -25px}}
+.deck{margin:auto;position:relative;width:min(100%,640px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(9px,1.8cqw,17px);perspective:700px}
+.card{position:relative;display:grid;place-items:center;aspect-ratio:1.25;border:3px solid #fff3ce;border-radius:19%;background:linear-gradient(145deg,#bcf7e5,#55d4c1 59%,#37b6b4);box-shadow:0 5px #268a98,0 9px 13px #316b7654,inset 0 3px #fff8;color:#4f2268;font:700 clamp(23px,5cqw,42px)/1.07 "Factory Fredoka","Arial Rounded MT Bold",system-ui,sans-serif;letter-spacing:.014em}
+.card.back::before{content:"";position:absolute;inset:10%;border:2px solid #ecffdf9c;border-radius:27%;background:radial-gradient(circle at 18% 21%,#fff8 0 3%,transparent 4%),radial-gradient(circle at 82% 78%,#fff7 0 4%,transparent 5%)}
+.card.back::after{content:"";width:47%;aspect-ratio:1;background:radial-gradient(circle at 31% 19%,#fffaf0 0 8%,transparent 10%),linear-gradient(145deg,#fff1ad,#ffce5c 58%,#fba64e);clip-path:polygon(50% 2%,65% 34%,100% 39%,76% 65%,81% 100%,50% 84%,19% 100%,24% 65%,0 39%,35% 34%);border-radius:29%}
+.card.face{color:#492656;background:linear-gradient(#fffbed,#ffefc8);border-color:#fffdf1;box-shadow:0 5px #d59a70,0 8px 10px #496b7452,inset 0 0 0 3px #ffdca78c}
+.memory .badge{top:6%;font:700 clamp(28px,6cqw,56px)/1 "Factory Fredoka",system-ui,sans-serif;border-radius:.35em;padding:.08em .35em .16em;text-shadow:none}
+@media (prefers-reduced-motion:reduce){.meadow .clouds,.meadow .plants,.meadow .butterfly{animation:none}}
+.scene *[hidden]{display:none}
+@container (max-width:500px){
+ .arena{height:clamp(335px,96cqw,410px)}
+ .word[data-slot="one"]{--x:29%;--y:26%}.word[data-slot="two"]{--x:68%;--y:46%}.word[data-slot="three"]{--x:32%;--y:64%}
+ .pipe{width:37%;height:19%;padding-bottom:4px}.pipe.ee{left:8%}.pipe.ea{right:8%} #falling .badge{top:10%}
+ .table{padding:38px 9% 25px}.deck{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{aspect-ratio:1.75;font-size:clamp(24px,7cqw,31px)}
+}
+@media (min-width:800px){
+ main{padding-top:16px}
+ h1{font-size:2rem}
+ nav,.controls{margin:8px 0}
+ #falling{margin-top:17px}
+}
+.victory-kids{position:absolute;inset:0;display:grid;place-items:center;z-index:10;background:#24153288;backdrop-filter:blur(3px);pointer-events:auto;container-type:size}
+.victory-medallion{position:relative;width:min(90cqh,88cqw);aspect-ratio:1;display:grid;place-items:center;border-radius:50%;border:5px solid #fff3bd;background:#fff;box-shadow:0 0 0 3px #f4bc62,0 12px 30px #170f376b}
+.victory-medallion img{position:absolute;inset:15%;width:70%;height:70%;object-fit:contain}
+.victory-confetti{position:absolute;pointer-events:none;color:var(--color);font-weight:bold;font-size:19px}
+.victory-confetti:empty{width:7px;height:12px;border-radius:2px;background:var(--color)}
+@media(prefers-reduced-motion:reduce){.victory-confetti{display:none}}
+[hidden]{display:none!important}
+:root{color-scheme:light;background:#eef8fc;color:#302553}
+main{width:min(100% - 24px,1100px);padding-top:14px}
+header>p,.game-header p{margin:.25rem 0;color:#6b5c89}
+.game-header,.game-nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.game-header{justify-content:space-between}
+.game-nav{margin:12px 0 18px}
+.game-nav button,.game-panel button,.controls select,.controls button{font:700 .94rem system-ui,sans-serif;color:#352451;background:#fff0c8;border:1px solid #e6ca82;border-radius:12px;min-height:44px;padding:.42rem .75rem;cursor:pointer;box-shadow:0 2px #c2a87640}
+.game-nav button[aria-current=true],.game-panel button[aria-pressed=true]{background:#e1d5ff;border-color:#956dd2;color:#332052}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #7149a7;outline-offset:3px}
+button:disabled{opacity:.59;cursor:default}
+.effects{display:inline-flex;align-items:center;gap:.45rem;min-height:44px;font-weight:700}
+.effects input{width:1.15rem;height:1.15rem;accent-color:#7956b0}
+.game-panel{background:linear-gradient(#fffdf1,#f3fbff);padding:clamp(12px,3vw,27px);border:2px solid #eddb9a;border-radius:24px;box-shadow:0 7px #c9c0eb70}
+.game-panel h2{margin-bottom:8px}
+.game-panel p{line-height:1.45}
+.game-panel .word-font,.word-font,.game-panel .letter-choice{font:700 clamp(23px,5vw,39px)/1.2 "Factory Fredoka",system-ui,sans-serif}
+.sound-grid,.home-grid,.hunt-board{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,115px),1fr));gap:10px;margin:12px 0}
+.home-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr))}
+.home-grid button{min-height:70px}
+.game-panel .toy{background:linear-gradient(#fff8d3,#ffe18b);border:2px solid #fff3cc;box-shadow:0 4px #dca35b}
+.game-panel .toy[aria-pressed=true]{background:linear-gradient(#eadbff,#c8aff9);border-color:#ad86e3;box-shadow:0 4px #b69bd6}
+.hunt-layout{display:grid;grid-template-columns:1fr minmax(160px,35%);gap:12px;align-items:stretch}
+.hunt-board{align-content:center;grid-template-columns:repeat(2,minmax(0,1fr))}
+.hunt-board .toy{min-height:56px}
+.hunt-palm{position:relative;min-height:280px;border-radius:20px;overflow:hidden;background:radial-gradient(ellipse at 75% 15%,#fff5b3,transparent 35%),linear-gradient(#9ae6ff 67%,#b4eaa7 68%,#85ce8f)}
+.palm-trunk{position:absolute;left:45%;bottom:12%;width:11%;height:72%;border-radius:45% 45% 15% 15%;background:repeating-linear-gradient(15deg,#b87955 0 18px,#d99858 19px 25px)}
+.palm-leaves{position:absolute;left:19%;top:5%;width:61%;height:24%;border-radius:70% 40% 75% 25%;background:#76d589;box-shadow:-19px 11px #4dc197,18px 10px #57cb79;text-align:center;color:#fff4af;font-size:30px}
+.palm-rungs{position:absolute;bottom:15%;left:46%;height:53%;width:16%;display:flex;flex-direction:column-reverse;justify-content:space-between}
+.palm-rungs i{height:3px;border-radius:5px;background:#ffeacd80}.palm-rungs .lit{background:#ffde72}
+.palm-monkey{position:absolute;left:28%;bottom:calc(10% + var(--rise,0%));width:54px;height:54px;display:grid;place-items:center;z-index:2;border-radius:50%;background:#fffad5;box-shadow:0 3px #be855f}
+.palm-monkey span{font-size:36px}.hunt-progress{position:absolute;right:9px;bottom:7px;color:#422751}
+.palm-sparks{position:absolute;left:64%;color:#fff4a8;letter-spacing:2px;z-index:3}
+.hunt-palm .badge{top:12%;font:700 29px "Factory Fredoka",sans-serif;background:#efffae;color:#255a38;padding:3px 8px;border-radius:9px;text-shadow:none}
+.hunt-palm .badge.negative{background:#ffd2d4;color:#894069}
+.monkey-victory{border:3px solid #ffe4a3;border-radius:24px;color:#4a2d68;background:#fff7cd;width:min(87vw,530px);max-height:90vh;text-align:center;overflow:hidden}
+.monkey-victory::backdrop{background:#412660a8}
+.monkey-victory-content img{width:100%;height:min(54vh,430px);object-fit:contain}
+.monkey-victory-particles{position:absolute;inset:0;pointer-events:none;color:#f0a82d;display:flex;flex-wrap:wrap;justify-content:space-between}
+.memory .card{width:100%;cursor:pointer;color:#492656;min-height:45px;padding:4px}
+.memory .card:disabled{opacity:1}.memory .card.matched{visibility:hidden}
+.memory .table:has(.deck:empty){min-height:225px}
+.memory .deck{grid-template-columns:repeat(4,minmax(0,1fr))}
+.memory .deck[data-count="12"],.memory .deck[data-count="16"]{max-width:530px}
+.memory .deck[data-count="12"] .card,.memory .deck[data-count="16"] .card{aspect-ratio:1.7}
+.blend-stage{display:flex;justify-content:center;flex-wrap:wrap;gap:4px;min-height:86px;padding:16px 0 6px}
+.grapheme{display:inline-flex;position:relative;min-width:1em;justify-content:center;border-radius:7px}
+.grapheme.has-hint::before,.letter-cell.marked::before{content:"";position:absolute;top:-.31em;width:1.12em;height:.19em;background:#178a8a;clip-path:polygon(0 50%,22% 0,22% 30%,78% 30%,78% 0,100% 50%,78% 100%,78% 70%,22% 70%,22% 100%)}
+.grapheme.speaking{background:#aaf1da;color:#145850}
+.pyramid-tools{justify-content:space-between}
+.pyramid-rows{display:grid;gap:7px;min-width:0;margin:12px 0}
+.pyramid-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:4px 8px;border-radius:13px;background:#f0e9fa;border:1px solid #e6d9f5}
+.pyramid-row.current{background:#fff1c8;border-color:#f0d788}
+.game-panel .pyramid-token{background:transparent;border:0;box-shadow:none;padding:.32em .16em .13em;min-height:40px;font-size:clamp(22px,6.6vw,39px)}
+.pyramid-token.speaking{background:#b4eddf;color:#165950}
+.pyramid-art img{width:min(100%,330px);display:block;margin:10px auto;border-radius:17px}
+.student{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0 13px;font-weight:700}
+.student input{width:min(100%,290px);min-height:43px;border:1px solid #c9afe7;border-radius:11px;padding:5px 9px;font:inherit;color:#342755;background:white}
+.ws-task{padding:clamp(8px,2.4vw,16px);border:1px solid #ddd0ef;border-radius:18px;background:#fff;margin:0 0 13px}
+.ws-task h3{margin:0 0 4px}.ws-task p{margin-bottom:8px}
+.ws-task output,#worksheet-result{display:block;color:#4e3b71;font-weight:800;min-height:1.25em}
+.ws-letters,.ws-bank,.ws-houses{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.ws-word{display:flex;align-items:center;flex-wrap:wrap;gap:3px;padding:6px;border-radius:10px;background:#f6eeff}
+.ws-word .letters{display:inline-flex;max-width:100%}
+.game-panel .letter-cell{position:relative;min-width:30px;padding:.18em 1px;color:#3e2760;background:none;border:0;box-shadow:none;min-height:44px;font:700 clamp(19px,5vw,31px)/1 "Factory Fredoka",system-ui,sans-serif}
+.game-panel .letter-cell[aria-pressed=true]{background:#e1d2ff}
+.ws-word .listen{padding:0 6px;min-width:38px;font-size:16px}
+.ws-word.good{background:#e1f8d8}.ws-word.bad{background:#fff1df}
+.ws-bank{grid-template-columns:repeat(4,minmax(0,1fr));margin:6px 0 9px}
+.ws-bank .word-font,.ws-house .word-font{font-size:clamp(18px,4vw,28px);padding:5px;max-width:100%}
+.ws-house{min-height:120px;padding:7px;border-radius:16px;background:#e6f4f1;border:1px solid #b6e1d3;min-width:0}
+.ws-house button[data-house]{display:block;width:100%;font-size:24px}
+.ws-house .placed{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.game-panel button.good{background:#ddf7ce;border-color:#8fca7a;color:#295926}
+.game-panel button.bad{background:#ffe5d9;border-color:#e4a789}
+.match-board{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(28px,11vw,110px);position:relative;padding:2px 0}
+.match-col{display:grid;gap:7px;align-content:stretch;z-index:1}
+.match-col button{width:100%;min-width:0;overflow-wrap:normal}
+.match-col .sentence-choice{font-size:clamp(16px,3.8vw,25px);text-align:left}
+.match-col .audio-pair{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px}
+.match-col .audio-pair .listen{width:auto;padding:3px 4px}
+.match-col .picture-choice{padding:3px}
+.picture-choice img{display:block;width:100%;height:clamp(58px,12vw,108px);object-fit:contain}
+.match-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:visible}
+#worksheet-result{margin-top:5px}
+.lesson-reward{position:fixed;inset:0;z-index:20;pointer-events:none}
+.lesson-reward:has(.victory-kids){pointer-events:auto}
+@media(max-width:550px){
+ .game-nav{gap:5px}.game-nav button{font-size:.77rem;padding:4px 7px}
+ .game-panel{padding:10px}.hunt-layout{grid-template-columns:minmax(0,1fr) 120px}.hunt-board{grid-template-columns:minmax(0,1fr)}.hunt-palm{min-height:240px}
+ .ws-bank{grid-template-columns:repeat(2,minmax(0,1fr))}.ws-letters{grid-template-columns:minmax(0,1fr)}
+ .ws-house .placed{gap:3px}.match-board{column-gap:27px}.memory .deck{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.memory .card{aspect-ratio:1.18;font-size:clamp(18px,4.7vw,23px)}
+}
+.grapheme.speaking::before{animation:long-sound .56s ease-in-out infinite alternate}
+@keyframes long-sound{from{transform:scaleX(.82)}to{transform:scaleX(1.13)}}
+@media (prefers-reduced-motion:reduce){.grapheme.speaking::before{animation:none}}
+
+.letter-cell.marked::before{left:10%;width:180%}
+.hunt-board .caught{visibility:hidden}.hunt-board .speaking{background:#e2d3ff;border-color:#a483d9}
+/* Supplied landscape stays proportional at both aspect ratios. */
+.arena,.memory .table{background:#a9eaff url("assets/lesson-6/meadow.jpg") center / cover no-repeat}
+.memory .table{background-position:center 72%}
+@media (max-width:550px){.arena,.memory .table{background-position:center bottom}}
+#falling .stream .word,#falling .stream .word:disabled{pointer-events:none;cursor:default}
+#falling .stream .active-word{outline:3px solid #fff;outline-offset:3px;box-shadow:0 .13em var(--edge),0 0 0 7px #44375caa,0 .25em .30em #382a7a5e,inset 0 .11em #fff7;z-index:3}
+.hunt-layout{position:relative;isolation:isolate;overflow:hidden;border-radius:20px;padding:8px}
+#jungle{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.hunt-palm{background:none;overflow:visible}
+#palm{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 10px 10px #0b49304c);pointer-events:none}
+.palm-monkey{left:34%;bottom:calc(7% + var(--rise,0%));width:73%;max-width:245px;height:auto;display:block;background:none;box-shadow:none;transform:translateX(-50%);pointer-events:none}
+.palm-monkey canvas{width:100%;display:block;filter:drop-shadow(0 8px 5px #062d3590)}
+.palm-sparks i{position:absolute;color:#fff4ab;text-shadow:0 1px 5px #a66316;font:700 19px/1 "Factory Fredoka",sans-serif;animation:hunt-spark .45s ease-out both}
+@keyframes hunt-spark{from{opacity:1;transform:scale(.6)}to{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.2)}}
+@media(prefers-reduced-motion:reduce){.palm-sparks{display:none}}
+@media(max-width:550px){.palm-monkey{width:67%;left:35%}}

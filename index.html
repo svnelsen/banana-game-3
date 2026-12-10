@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Banana Game 3 · Meridian</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header class="game-header"><div><h1>Banana Game 3</h1><p>Meridian · Урок 6</p></div><label class="effects"><input type="checkbox" id="effects"> Звуковые эффекты</label></header>
+<nav class="game-nav" aria-label="Раунды">
+<button type="button" data-round="home">Меню</button>
+<button type="button" data-round="meet">Знакомство</button>
+<button type="button" data-round="hunt">Banana Hunt</button>
+<button type="button" data-round="memory">Memory Match</button>
+<button type="button" data-round="falling">Falling Words</button>
+<button type="button" data-round="pyramids">Пирамидки</button>
+<button type="button" data-round="worksheet">Рабочий лист</button>
+</nav>
+<section id="home" class="game-panel">
+<h2>EE и EA</h2><p>Послушай новый звук, собери бананы и прочитай слова.</p>
+<div class="home-grid" id="home-grid"></div>
+</section>
+<section id="meet" class="game-panel" hidden>
+<h2>Meet EE &amp; EA</h2><p>Две буквы вместе читаются как один долгий звук.</p>
+<div class="sound-grid"><button type="button" class="toy word-font" data-grapheme="ee">ee</button><button type="button" class="toy word-font" data-grapheme="ea">ea</button></div>
+<p>Послушай звуки по порядку. Затем попробуй прочитать слово целиком.</p>
+<div class="sound-grid" id="blend-examples"></div><div class="blend-stage" id="blend-stage" aria-live="polite"></div>
+<div class="controls"><button type="button" id="blend-play">Послушать звуки</button><button type="button" id="blend-check">Проверить слово</button></div>
+</section>
+<section id="hunt" class="game-panel" hidden>
+<h2>Banana Hunt</h2>
+<p id="hunt-hint" aria-live="polite">Послушай слово и найди его. Макака поднимется за бананами.</p>
+<div class="controls"><button type="button" id="hunt-start">Начать</button><button type="button" id="hunt-repeat" disabled>Послушать ещё раз</button></div>
+<div class="hunt-layout"><canvas id="jungle" aria-hidden="true"></canvas><div id="hunt-board" class="hunt-board"></div><div class="hunt-palm" id="hunt-palm"><canvas id="palm" width="510" height="760" aria-hidden="true"></canvas><div class="palm-rungs" id="hunt-rungs" aria-hidden="true"></div><div class="palm-monkey" id="monkey"><canvas width="360" height="310" aria-hidden="true"></canvas></div><div class="palm-sparks" id="hunt-sparks" aria-hidden="true"></div><span class="progress hunt-progress" id="hunt-progress"></span><output class="badge" aria-live="polite" hidden></output></div></div>
+</section>
+<section hidden id="falling" aria-labelledby="falling-title">
+<h2 id="falling-title">Falling Words</h2>
+<div class="controls"><label class="catch-controls">Сложность <select class="difficulty"><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Hard</option></select></label><button type="button" class="start-catch">Начать</button></div>
+<div class="frame"><div class="scene">
+<div class="hud"><b>Волшебная фабрика слов</b><span class="progress" aria-label="Прогресс">0 / 6</span></div>
+<p class="hint" aria-live="polite">Распредели падающие слова по трубам ee и ea. Остальные слова пропускай!</p>
+<div class="arena">
+
+<div class="stream"><span class="word" data-slot="one" data-color="0">beach</span><span class="word selected" data-slot="two" data-color="1">see</span><span class="word" data-slot="three" data-color="2">feet</span></div>
+<button type="button" class="pipe ee" data-grapheme="ee" disabled><span class="label">ee</span></button><button type="button" class="pipe ea" data-grapheme="ea" disabled><span class="label">ea</span></button>
+<output class="badge" aria-live="polite" hidden></output>
+</div></div></div>
+</section>
+<section hidden id="memory" aria-labelledby="memory-title">
+<h2 id="memory-title">Memory Match</h2>
+<div class="controls"><label>Сложность <select class="memory-level"><option value="0">4 пары</option><option value="1">6 пар</option><option value="2">8 пар</option></select></label><button type="button" class="memory-start">Начать</button></div>
+<div class="frame"><div class="scene memory">
+<div class="hud"><b>Пары в рифму</b><span class="progress">1 / 4</span></div>
+<p class="hint">Открой два слова, которые рифмуются.</p>
+<div class="table">
+
+<div class="deck"></div><output class="badge" aria-live="polite" hidden></output></div>
+</div></div>
+</section>
+<section id="pyramids" class="game-panel" hidden>
+<h2>Reading Pyramids</h2><p>Прочитай каждую строку. Нажми на слово, чтобы послушать.</p>
+<div class="controls pyramid-tools"><div id="pyramid-select" class="controls" aria-label="Выбор пирамидки"></div><label class="effects"><input type="checkbox" id="pyramid-hints"> Подсказки</label></div>
+<div id="pyramid-rows" class="pyramid-rows"></div>
+<div id="pyramid-actions" class="controls"><button type="button" id="pyramid-listen">Послушать строку</button><button type="button" id="pyramid-read">Прочитал →</button><button type="button" id="pyramid-expression" hidden>Прочесть с выражением</button><button type="button" id="pyramid-next" hidden>Следующая пирамидка</button></div>
+<div id="pyramid-art" class="pyramid-art" hidden></div><output id="pyramid-status" aria-live="polite"></output>
+</section>
+<section id="worksheet" class="game-panel" hidden>
+<h2>My Reading Worksheet — EE &amp; EA</h2>
+<label class="student">Имя ученика <input maxlength="55" type="text" id="student-name" autocomplete="given-name"></label>
+<div id="worksheet-content"></div>
+<div class="controls"><button type="button" id="worksheet-check">Проверить рабочий лист</button><button type="button" id="worksheet-export">Скачать мой рабочий лист</button></div>
+<output id="worksheet-result" aria-live="polite"></output>
+</section>
+</main>
+<script src="falling-components.js"></script>
+<script src="monkey-climb.js"></script>
+<script src="hunt-art.js"></script>
+<script src="monkey-victory.js"></script>
+<script src="lesson-art.js"></script>
+<script src="game.js"></script>
+<script src="reading.js"></script>
+<script src="worksheet.js"></script>
+</body>
+</html>
