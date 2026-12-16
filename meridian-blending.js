@@ -31,6 +31,7 @@ class MeridianBlendingEngine {
     this.paused=false;
     if(!job)return;
     cancelAnimationFrame(job.frame);
+    job.release?.();
     for(const node of job.nodes){node.stop();node.disconnect()}
     job.current?.finish?.();
   }
@@ -53,7 +54,26 @@ class MeridianBlendingEngine {
       })]);
       if(this.job!==job)return;
       const ctx=this.ctx;
-      let end=ctx.currentTime+.06;
+      // Let the first layout and paint finish before committing the audio timeline.
+      // Waiting here replaces the old fixed 60 ms audio lead-in, not the gaps.
+      if(typeof ctx.startRendering!=='function'){
+        await new Promise(resolve=>{
+          job.release=resolve;
+          const earliest=performance.now()+48;
+          const prepare=()=>{
+            if(this.job!==job)return resolve();
+            if(this.paused||performance.now()<earliest){
+              job.frame=requestAnimationFrame(prepare);
+              return;
+            }
+            job.release=null;
+            resolve();
+          };
+          job.frame=requestAnimationFrame(prepare);
+        });
+        if(this.job!==job)return;
+      }
+      let end=ctx.currentTime+.012;
       const timeline=steps.map((step,i)=>{
         const meta=this.clips[step.key], buffer=buffers[i];
         const onset=meta.onset/1000, last=Math.min(meta.end/1000,buffer.duration);
@@ -72,6 +92,8 @@ class MeridianBlendingEngine {
         source.start(from,onset-head,to-from);
         return {...step,start,end,to};
       });
+      // A missed word cue must not leave the card locked after a stalled frame.
+      const last=timeline.at(-1);
       const tick=()=>{
         if(this.job!==job)return;
         if(!this.paused){
@@ -80,10 +102,15 @@ class MeridianBlendingEngine {
           if(active!==job.current){
             job.current?.finish?.();
             job.current=active;
+            if(active)active.started=true;
             active?.startCue?.();
           }
           if(active)active.progress?.((now-active.start)/(active.end-active.start));
-          if(now>=timeline.at(-1).to){
+          if(now>=last.to){
+            if(last.whole&&!last.started){
+              last.startCue?.();
+              last.finish?.();
+            }
             this.stop();done?.();return;
           }
         }
