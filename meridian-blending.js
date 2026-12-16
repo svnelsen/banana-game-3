@@ -1,0 +1,136 @@
+﻿'use strict';
+// Meridian Blending Engine. Clips use reviewed onset/end in ms; data maps SHA-256 to original MP3.
+class MeridianBlendingEngine {
+  constructor({clips,data},volume=.9) {
+    this.clips=clips;
+    this.data=data;
+    this.volume=volume;
+    this.buffers=new Map();
+  }
+  unlock() {
+    this.ctx ??= new (window.AudioContext||window.webkitAudioContext)();
+    return this.ctx.resume();
+  }
+  decode(key) {
+    const {hash}=this.clips[key];
+    if(!this.buffers.has(hash)){
+      const bytes=Uint8Array.from(atob(this.data[hash]),x=>x.charCodeAt(0));
+      const ready=this.ctx.decodeAudioData(bytes.buffer).catch(error=>{
+        this.buffers.delete(hash);
+        throw error;
+      });
+      this.buffers.set(hash,ready);
+    }
+    return this.buffers.get(hash);
+  }
+  pause(){this.paused=true;this.ctx?.suspend()}
+  resume(){this.paused=false;return this.ctx?.resume()}
+  stop(){
+    const job=this.job;
+    this.job=null;
+    this.paused=false;
+    if(!job)return;
+    cancelAnimationFrame(job.frame);
+    for(const node of job.nodes){node.stop();node.disconnect()}
+    job.current?.finish?.();
+  }
+  clock(){
+    const ctx=this.ctx, stamp=ctx.getOutputTimestamp?.();
+    if(ctx.state!=='running')return ctx.currentTime;
+    if(stamp?.performanceTime>0 && stamp.contextTime>0)
+      return Math.min(ctx.currentTime,stamp.contextTime+(performance.now()-stamp.performanceTime)/1000);
+    return ctx.currentTime-(ctx.outputLatency||0)-(ctx.baseLatency||0);
+  }
+  // Read & Check omits the whole-word step until the child asks for it.
+  async play(steps,{done,error}={}){
+    this.stop();
+    const job=this.job={nodes:[]};
+    let timeout;
+    try{
+      const ready=Promise.all([this.unlock(),...steps.map(s=>this.decode(s.key))]);
+      const [, ...buffers]=await Promise.race([ready,new Promise((_,reject)=>{
+        timeout=setTimeout(()=>reject(new Error('Audio unavailable')),8000)
+      })]);
+      if(this.job!==job)return;
+      const ctx=this.ctx;
+      let end=ctx.currentTime+.06;
+      const timeline=steps.map((step,i)=>{
+        const meta=this.clips[step.key], buffer=buffers[i];
+        const onset=meta.onset/1000, last=Math.min(meta.end/1000,buffer.duration);
+        const head=Math.min(meta.headMs===undefined ? .048 : meta.headMs/1000,onset),tail=Math.min(.076,buffer.duration-last);
+        const start=end+(i?(step.whole ? .190 : .125):head);
+        end=start+last-onset;
+        const source=ctx.createBufferSource(), gain=ctx.createGain();
+        job.nodes.push(source);
+        source.buffer=buffer;
+        source.connect(gain).connect(ctx.destination);
+        const from=start-head,to=end+tail;
+        gain.gain.setValueAtTime(0,from);
+        gain.gain.linearRampToValueAtTime(this.volume,from+.001);
+        gain.gain.setValueAtTime(this.volume,to-.002);
+        gain.gain.linearRampToValueAtTime(0,to);
+        source.start(from,onset-head,to-from);
+        return {...step,start,end,to};
+      });
+      const tick=()=>{
+        if(this.job!==job)return;
+        if(!this.paused){
+          const now=this.clock();
+          const active=timeline.find(s=>now>=s.start&&now<s.end);
+          if(active!==job.current){
+            job.current?.finish?.();
+            job.current=active;
+            active?.startCue?.();
+          }
+          if(active)active.progress?.((now-active.start)/(active.end-active.start));
+          if(now>=timeline.at(-1).to){
+            this.stop();done?.();return;
+          }
+        }
+        job.frame=requestAnimationFrame(tick);
+      };
+      tick();
+    }catch(e){
+      if(this.job===job){this.stop();error?.(e)}
+    }finally{clearTimeout(timeout)}
+  }
+}
+
+﻿
+// Project-local bridge for promise-based rounds and AbortController navigation.
+const MeridianBlend=(()=>{
+ const engine=new MeridianBlendingEngine(meridianClips);
+ let pending;
+ function cancel(){
+   engine.stop();
+   pending?.(false);
+ }
+ function play(steps,signal){
+   cancel();
+   if(signal?.aborted)return Promise.resolve(false);
+   return new Promise(resolve=>{
+     function finish(ok){
+       if(pending!==finish)return;
+       pending=null;
+       signal?.removeEventListener('abort',cancel);
+       resolve(ok);
+     }
+     pending=finish;
+     signal?.addEventListener('abort',cancel,{once:true});
+     engine.play(steps,{done:()=>finish(true),error:e=>{
+       console.warn('Meridian audio',e);
+       finish(false);
+     }});
+   });
+ }
+ function cue(key,nodes=[],style='speaking',whole=false,onStart){
+   return {key,whole,startCue(){
+     nodes.forEach(n=>n.classList.add(style));onStart?.();
+   },finish(){nodes.forEach(n=>n.classList.remove(style))}};
+ }
+ document.addEventListener('click',()=>{
+   if(!engine.job&&engine.ctx?.state!=='running')engine.unlock().catch(()=>{});
+ },true);
+ return {play,cue,cancel,engine};
+})();
+

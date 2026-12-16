@@ -57,16 +57,14 @@ for(const b of byId('meet').querySelectorAll('[data-grapheme]')){
 byId('blend-play').addEventListener('click',async()=>{
   if(blendBusy)return;
   const token=roundEpoch;lockBlend(true);
-  for(const [i,[,sound]] of blendExamples[selectedBlend].parts.entries()){
-    if(!still(token))return;
-    if(!await markedSound('phoneme-'+sound,[blendStage.children[i]]))break;
-  }
+  const steps=blendExamples[selectedBlend].parts.map(([,sound],i)=>MeridianBlend.cue('phoneme-'+sound,[blendStage.children[i]]));
+  if(!await MeridianBlend.play(steps)&&still(token))byId('blend-play').title='Звук не загрузился. Повтори';
   if(still(token))lockBlend(false);
 });
 byId('blend-check').addEventListener('click',async()=>{
   if(blendBusy)return;
   const token=roundEpoch,index=selectedBlend;lockBlend(true);
-  const heard=await markedSound(wordKey(blendExamples[index].word),[...blendStage.children]);
+  const heard=await MeridianBlend.play([MeridianBlend.cue(wordKey(blendExamples[index].word),[...blendStage.children],"speaking",true)]);
   if(!still(token))return;
   if(heard)blendComplete.add(index);
   if(blendComplete.size===blendExamples.length)markDone('meet');

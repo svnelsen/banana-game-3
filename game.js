@@ -49,6 +49,7 @@ const audioDemo=new Audio();
 const waveEffects=new Set(['reaction-effect-climb-jump','reaction-effect-climb-slide','reaction-effect-climb-summit']);
 let audioQueue=Promise.resolve(), cancelClip, soundEpoch=0, inAudioQueue=0;
 function stopAudio(){
+  MeridianBlend.cancel();
   soundEpoch++;
   audioDemo.pause();
   cancelClip?.(false);
